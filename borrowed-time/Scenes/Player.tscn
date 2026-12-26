@@ -1075,6 +1075,7 @@ tree_root = SubResource("AnimationNodeBlendTree_bv2pe")
 advance_expression_base_node = NodePath("../../..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/PlayerStates/move/blend_position = 0.0
+parameters/PlayerStates/move/observer = null
 parameters/TimeScale/scale = 0.5
 
 [node name="Hurtbox" type="Area2D" parent="Sprite" unique_id=631418068 node_paths=PackedStringArray("sprite")]

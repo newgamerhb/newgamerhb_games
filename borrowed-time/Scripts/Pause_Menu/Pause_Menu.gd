@@ -84,7 +84,7 @@ func go_back() -> void:
 func _on_back_pressed() -> void:
 	go_back()
 
-func _on_return_pressed() -> void: ##############################
+func _on_return_pressed() -> void: 
 	unpause() 
 
 func _on_options_pressed() -> void:
