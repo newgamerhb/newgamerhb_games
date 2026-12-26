@@ -560,7 +560,7 @@ limit_bottom = 0
 layer = 99
 visible = false
 
-[node name="Touch_Controls" parent="." unique_id=289757081 groups=["HUD"] instance=ExtResource("2_87l2y")]
+[node name="Touch_Controls" parent="." unique_id=289757081 groups=["touch_control"] instance=ExtResource("2_87l2y")]
 
 [node name="Tile_Maps" type="Node2D" parent="." unique_id=840738120]
 

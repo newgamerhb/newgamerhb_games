@@ -11,7 +11,8 @@ extends CharacterBody2D
 @onready var hurtbox: Hurtbox = $Sprite/Hurtbox
 @onready var ptc_running: GPUParticles2D = $Sprite/Particles/ptc_running
 
-
+# extras
+@onready var touch_controls = get_tree().get_first_node_in_group("touch_control")
 
 const FRICTION = 800.0
 const MAX_WALK_SPEED = 50.0
@@ -43,7 +44,8 @@ func handle_movement(delta) -> void:
 		sfx_jump.play()
 	
 	# Get the input direction and handle the movement/deceleration, -1, 0, 1
-	var direction : int = int(Input.get_axis("move_left", "move_right"))
+	var direction : int = int(signf(Input.get_axis("move_left", "move_right")))
+	var strength : float = absf(Input.get_axis("move_left", "move_right"))
 	
 	if attack_buffer:
 		velocity.x = move_toward(velocity.x, 0, FRICTION * delta)
@@ -56,12 +58,12 @@ func handle_movement(delta) -> void:
 		
 		
 		if direction:
-			if Input.is_action_pressed("run"):
+			if Input.is_action_pressed("run") or (touch_controls.visible and strength > 0.9):
 				# running
 				velocity.x = direction * MAX_RUN_SPEED
 			else:
 				# walking
-				velocity.x = direction * MAX_WALK_SPEED
+				velocity.x = direction * MAX_WALK_SPEED * strength
 		else:
 			# idle
 			velocity.x = move_toward(velocity.x, 0, FRICTION * delta)

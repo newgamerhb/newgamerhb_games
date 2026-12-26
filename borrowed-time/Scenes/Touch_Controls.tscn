@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://72iv0rimevi6" path="res://Scripts/Touch_Controls.gd" id="1_k1qis"]
 [ext_resource type="Texture2D" uid="uid://b0ywk7rwpcpfw" path="res://Icons/Touch_Controls/pause.svg" id="2_hcax0"]
+[ext_resource type="Texture2D" uid="uid://c55ywxqp5cxud" path="res://Icons/Touch_Controls/katana.svg" id="3_hcax0"]
 
 [node name="Touch_Controls" type="CanvasLayer" unique_id=289757081]
 script = ExtResource("1_k1qis")
@@ -11,5 +12,25 @@ process_mode = 3
 position = Vector2(3.9999998, 3.9999998)
 scale = Vector2(0.05, 0.05)
 texture_normal = ExtResource("2_hcax0")
+
+[node name="Joystick" type="VirtualJoystick" parent="." unique_id=603398256]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 95.0
+offset_top = -104.0
+offset_right = 135.0
+offset_bottom = -64.0
+grow_vertical = 0
+deadzone_ratio = 0.1
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_up"
+
+[node name="Attack" type="TouchScreenButton" parent="." unique_id=864640025]
+position = Vector2(492, 236)
+scale = Vector2(0.1, 0.1)
+texture_normal = ExtResource("3_hcax0")
+action = "attack"
 
 [connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]

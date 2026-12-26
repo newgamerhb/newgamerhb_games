@@ -15,10 +15,6 @@ config/tags=PackedStringArray("2d", "game")
 run/main_scene="uid://b2c0f4deabims"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
-[autoload]
-
-GUIDE="*res://addons/guide/guide.gd"
-
 [display]
 
 window/size/viewport_width=640
@@ -27,7 +23,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_git/plugin.cfg", "res://addons/guide/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_git/plugin.cfg")
 
 [file_customization]
 
@@ -40,10 +36,10 @@ folder_colors={
 
 [global_group]
 
-HUD="for hud"
 player_hitbox="player damage area"
 enemy_hitbox="for all enemy"
 player="just player"
+touch_control="for hud"
 
 [input]
 

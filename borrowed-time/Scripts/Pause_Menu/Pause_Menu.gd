@@ -55,7 +55,7 @@ func  _input(_event: InputEvent) -> void:
 
 # touch controls toggle
 func _on_touch_controls_toggled(toggled_on: bool) -> void:
-	var touch_control_tree := get_tree().get_first_node_in_group("HUD")
+	var touch_control_tree := get_tree().get_first_node_in_group("touch_control")
 	if touch_control_tree != null:
 		touch_control_tree.visible = toggled_on
 
