@@ -567,7 +567,7 @@ anchor_right = 1.0
 offset_left = -40.0
 offset_bottom = 23.0
 grow_horizontal = 0
-text = "fge"
+text = "kills:"
 minimum_font_size = 12
 maximum_font_size = 16
 
