@@ -1,12 +1,6 @@
 [gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://c4qhblm13kb07"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5dpmu"]
-animation = &"Jump"
-use_custom_timeline = true
-timeline_length = 1.0
-stretch_time_scale = true
-start_offset = 0.0
-loop_mode = 0
+[ext_resource type="AnimationNodeStateMachine" uid="uid://c45i1naybxg4l" path="res://Scenes/Animations/Player_animation_movement_state_machine.tres" id="1_5dpmu"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y2weo"]
 animation = &"Attack_1"
@@ -61,57 +55,22 @@ states/End/position = Vector2(493, 208)
 transitions = ["Attack_1", "Attack_2", SubResource("AnimationNodeStateMachineTransition_uq1oy"), "Attack_2", "Attack_3", SubResource("AnimationNodeStateMachineTransition_gfels"), "Start", "Attack_1", SubResource("AnimationNodeStateMachineTransition_yi5i1"), "Attack_3", "Attack_2", SubResource("AnimationNodeStateMachineTransition_48nqg"), "Attack_1", "End", SubResource("AnimationNodeStateMachineTransition_8y6b1"), "Attack_2", "End", SubResource("AnimationNodeStateMachineTransition_s0vgr"), "Attack_3", "End", SubResource("AnimationNodeStateMachineTransition_8ue4r")]
 graph_offset = Vector2(-87, 21)
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s0vgr"]
-animation = &"Walk"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vrlos"]
-animation = &"Run"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8y6b1"]
-animation = &"Idle"
-
-[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_y2weo"]
-blend_mode = 1
-blend_point_0/node = SubResource("AnimationNodeAnimation_s0vgr")
-blend_point_0/pos = 0.0
-blend_point_0/name = &"Walk"
-blend_point_1/node = SubResource("AnimationNodeAnimation_vrlos")
-blend_point_1/pos = 1.0
-blend_point_1/name = &"Run"
-blend_point_2/node = SubResource("AnimationNodeAnimation_8y6b1")
-blend_point_2/pos = -1.0
-blend_point_2/name = &"Idle"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vrlos"]
 advance_mode = 2
-advance_expression = "jump"
+advance_expression = "attack_buffer"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y2weo"]
-advance_mode = 2
-advance_expression = "!velocity.y"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5dpmu"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dkgv1"]
-advance_mode = 2
-advance_expression = "attack_buffer"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ar8e3"]
-advance_mode = 2
-advance_expression = "attack_buffer"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nptdv"]
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nptdv"]
+advance_mode = 2
+
 [resource]
-states/Jump/node = SubResource("AnimationNodeAnimation_5dpmu")
-states/Jump/position = Vector2(318, -16)
 states/Start/position = Vector2(92, 100)
 states/attacks/node = SubResource("AnimationNodeStateMachine_8y6b1")
-states/attacks/position = Vector2(523.35913, 100)
-states/move/node = SubResource("AnimationNodeBlendSpace1D_y2weo")
-states/move/position = Vector2(318, 100)
-transitions = ["move", "Jump", SubResource("AnimationNodeStateMachineTransition_vrlos"), "Jump", "move", SubResource("AnimationNodeStateMachineTransition_y2weo"), "Start", "move", SubResource("AnimationNodeStateMachineTransition_5dpmu"), "move", "attacks", SubResource("AnimationNodeStateMachineTransition_dkgv1"), "Jump", "attacks", SubResource("AnimationNodeStateMachineTransition_ar8e3"), "attacks", "move", SubResource("AnimationNodeStateMachineTransition_nptdv")]
+states/attacks/position = Vector2(296.35913, 12)
+states/movement/node = ExtResource("1_5dpmu")
+states/movement/position = Vector2(296.35913, 100)
+transitions = ["movement", "attacks", SubResource("AnimationNodeStateMachineTransition_vrlos"), "attacks", "movement", SubResource("AnimationNodeStateMachineTransition_y2weo"), "Start", "movement", SubResource("AnimationNodeStateMachineTransition_nptdv")]
 graph_offset = Vector2(-292.64087, -58)

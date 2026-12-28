@@ -89,4 +89,5 @@ func play_death_anim() -> void:
 
 func despawn() -> void:
 	await sfx_dead.finished
+	Game.add_kill()
 	queue_free()

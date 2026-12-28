@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://drk6akjiwr01n" path="res://Scenes/Touch_Controls.tscn" id="2_87l2y"]
 [ext_resource type="Texture2D" uid="uid://dfj5ni3pnsadr" path="res://Art/Levels/green-zone-tileset-pixel-art/Tileset.png" id="4_qpfou"]
 [ext_resource type="PackedScene" uid="uid://dept5oui3rskv" path="res://Scenes/Objects/Fountain.tscn" id="5_34y5i"]
+[ext_resource type="Script" uid="uid://dgf4cwh54u0rg" path="res://Scripts/Hud.gd" id="6_8nmnw"]
 [ext_resource type="Texture2D" uid="uid://cwimo5d24hirn" path="res://Art/Levels/green-zone-tileset-pixel-art/2 Background/Night/1.png" id="6_ybqp2"]
 [ext_resource type="PackedScene" uid="uid://cwd30oorxxfxq" path="res://Scenes/Killzone.tscn" id="7_iyh3f"]
 [ext_resource type="Texture2D" uid="uid://bwvy44112h2dl" path="res://Art/Levels/green-zone-tileset-pixel-art/2 Background/Night/2.png" id="7_o5ofx"]
@@ -555,6 +556,20 @@ zoom = Vector2(2, 2)
 limit_left = 0
 limit_top = -324
 limit_bottom = 0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1666740127]
+script = ExtResource("6_8nmnw")
+
+[node name="kills" type="Label" parent="HUD" unique_id=870779416]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+text = "fge"
+minimum_font_size = 12
+maximum_font_size = 16
 
 [node name="Pause_Menu" parent="." unique_id=1764661271 instance=ExtResource("1_87l2y")]
 layer = 99

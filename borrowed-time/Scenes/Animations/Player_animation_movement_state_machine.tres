@@ -1,0 +1,68 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://c45i1naybxg4l"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cvp4i"]
+animation = &"Jump"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ue33h"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i5hq7"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vfpwj"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_asvts"]
+blend_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_ue33h")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"Idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_i5hq7")
+blend_point_1/pos = 0.0
+blend_point_1/name = &"Walk"
+blend_point_2/node = SubResource("AnimationNodeAnimation_vfpwj")
+blend_point_2/pos = 1.0
+blend_point_2/name = &"Run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1hf18"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_dlsss"]
+states/Start/position = Vector2(209, 100)
+states/move/node = SubResource("AnimationNodeBlendSpace1D_asvts")
+states/move/position = Vector2(529, 100)
+transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_1hf18")]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_2x8ud"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lkkis"]
+graph_offset = Vector2(-465.73163, 183.39508)
+nodes/move_scale/node = SubResource("AnimationNodeTimeScale_2x8ud")
+nodes/move_scale/position = Vector2(120, 140)
+nodes/moveStates/node = SubResource("AnimationNodeStateMachine_dlsss")
+nodes/moveStates/position = Vector2(-180, 140)
+node_connections = [&"output", 0, &"move_scale", &"move_scale", 0, &"moveStates"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_su6ja"]
+advance_mode = 2
+advance_expression = "jump"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5argr"]
+advance_mode = 2
+advance_expression = "!velocity.y"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8p4oq"]
+advance_mode = 2
+
+[resource]
+states/Jump/node = SubResource("AnimationNodeAnimation_cvp4i")
+states/Jump/position = Vector2(555, 23)
+states/move_states/node = SubResource("AnimationNodeBlendTree_lkkis")
+states/move_states/position = Vector2(555, 100)
+transitions = ["move_states", "Jump", SubResource("AnimationNodeStateMachineTransition_su6ja"), "Jump", "move_states", SubResource("AnimationNodeStateMachineTransition_5argr"), "Start", "move_states", SubResource("AnimationNodeStateMachineTransition_8p4oq")]
+graph_offset = Vector2(-132, -9)

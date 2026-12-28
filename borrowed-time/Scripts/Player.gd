@@ -85,10 +85,11 @@ func _physics_process(delta: float) -> void:
 	if speed < 1.0:
 		speed_blend_value = -1.0
 	elif speed <= MAX_WALK_SPEED:
-		speed_blend_value = lerpf(-1.0, 0.0, speed / MAX_WALK_SPEED)
+		speed_blend_value = lerpf(-0.6, 0.0, speed / MAX_WALK_SPEED)
 	else:
 		speed_blend_value = lerpf(0.0, 1.0, clamp((speed - MAX_WALK_SPEED) / (MAX_RUN_SPEED - MAX_WALK_SPEED), 0.0, 1.0))
-	animation_tree.set("parameters/PlayerStates/move/blend_position", speed_blend_value)
+	animation_tree.set("parameters/PlayerStates/movement/move_states/moveStates/move/blend_position", speed_blend_value)
+	animation_tree.set("parameters/PlayerStates/movement/move_states/move_scale/scale", clampf(speed_blend_value, 0.7, 1.0))
 	
 	# Run particles
 	ptc_running.emitting = speed_blend_value > 0.5 and is_on_floor()

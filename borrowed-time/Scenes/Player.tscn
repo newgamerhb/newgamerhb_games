@@ -972,10 +972,10 @@ _data = {
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_52ee3"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_bv2pe"]
-graph_offset = Vector2(-355, 21)
+graph_offset = Vector2(-693.25476, 13.078629)
 nodes/output/position = Vector2(360, 100)
 nodes/PlayerStates/node = ExtResource("6_nn08x")
-nodes/PlayerStates/position = Vector2(-180, 120)
+nodes/PlayerStates/position = Vector2(-180, 60)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_52ee3")
 nodes/TimeScale/position = Vector2(120, 80)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"PlayerStates"]
@@ -1074,8 +1074,9 @@ root_node = NodePath("../../..")
 tree_root = SubResource("AnimationNodeBlendTree_bv2pe")
 advance_expression_base_node = NodePath("../../..")
 anim_player = NodePath("../AnimationPlayer")
-parameters/PlayerStates/move/blend_position = 0.0
-parameters/PlayerStates/move/observer = null
+parameters/PlayerStates/movement/move_states/move_scale/scale = 1.0
+parameters/PlayerStates/movement/move_states/moveStates/move/blend_position = 0.0
+parameters/PlayerStates/movement/move_states/moveStates/move/observer = null
 parameters/TimeScale/scale = 0.5
 
 [node name="Hurtbox" type="Area2D" parent="Sprite" unique_id=631418068 node_paths=PackedStringArray("sprite")]
